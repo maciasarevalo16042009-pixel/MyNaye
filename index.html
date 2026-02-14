@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para NAYE 💖</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top, #1a1a40, #000);
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color:white;
+}
+
+/* Estrellas */
+.estrella{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation: mover 20s linear infinite;
+}
+@keyframes mover{
+  from{transform:translateY(0);}
+  to{transform:translateY(100vh);}
+}
+
+/* Texto */
+#texto{
+  position:absolute;
+  top:30%;
+  width:100%;
+  text-align:center;
+  z-index:10;
+}
+#texto h1{
+  font-size:4em;
+  letter-spacing:5px;
+  text-shadow:0 0 20px pink,0 0 40px hotpink;
+  animation: latido 2s infinite;
+}
+#texto p{
+  color:pink;
+  font-size:1.5em;
+}
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* Botón */
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  font-size:1.2em;
+  border:none;
+  border-radius:25px;
+  background:hotpink;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px pink;
+}
+
+/* Carta */
+#carta{
+  position:absolute;
+  top:10%;
+  left:50%;
+  transform:translateX(-50%);
+  width:80%;
+  max-width:600px;
+  background:rgba(0,0,0,0.9);
+  border:2px solid pink;
+  border-radius:20px;
+  padding:25px;
+  display:none;
+  z-index:20;
+  animation: aparecer 1s forwards;
+}
+@keyframes aparecer{
+  from{opacity:0; transform:translateX(-50%) scale(0.8);}
+  to{opacity:1; transform:translateX(-50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="texto">
+  <h1>NAYE</h1>
+  <p>Te amo con todo mi corazón 💖</p>
+  <button onclick="mostrarCarta()">💌 Abrir carta</button>
+</div>
+
+<div id="carta">
+<h2>Para Naye 💕</h2>
+<p>
+Naye, eres mi luz en la noche,<br>
+mi verso bonito al pensar,<br>
+si el amor tuviera un broche,<br>
+sería tu nombre al brillar.<br><br>
+
+Tus ojos pintan galaxias,<br>
+en mi pequeño universo,<br>
+si la vida fuera magia,<br>
+tú serías mi mejor verso.<br><br>
+
+No te prometo el cielo entero,<br>
+pero sí mi corazón sincero,<br>
+caminar contigo primero,<br>
+y quererte cada día más verdadero. 💖
+</p>
+<button onclick="cerrarCarta()">Cerrar</button>
+</div>
+
+<script>
+for(let i=0;i<200;i++){
+  const e=document.createElement("div");
+  e.className="estrella";
+  e.style.left=Math.random()*window.innerWidth+"px";
+  e.style.top=Math.random()*window.innerHeight+"px";
+  e.style.animationDuration=(10+Math.random()*20)+"s";
+  document.body.appendChild(e);
+}
+
+function mostrarCarta(){
+  document.getElementById("carta").style.display="block";
+}
+function cerrarCarta(){
+  document.getElementById("carta").style.display="none";
+}
+</script>
+
+</body>
+</html>
